@@ -1,0 +1,60 @@
+const categories = [
+  { number: "01", title: "Whiskey & Bourbon", copy: "From approachable favorites to bottles worth discovering.", image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=85" },
+  { number: "02", title: "Vodka & Gin", copy: "Versatile classics for a well-stocked home bar.", image: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=1000&q=85" },
+  { number: "03", title: "Tequila & Rum", copy: "Bright, expressive spirits for every occasion.", image: "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=1000&q=85" },
+  { number: "04", title: "Wine & Beer", copy: "Everyday picks, special-occasion bottles and more.", image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=85" }
+];
+
+export default function Home() {
+  return (
+    <main>
+      <div className="topline"><span>URBANDALE, IOWA</span><span>YOUR NEIGHBORHOOD LIQUOR DESTINATION</span><a href="tel:+15154164253">CALL (515) 416-4253</a></div>
+      <header className="nav wrap">
+        <a className="brand" href="#" aria-label="Liquor Garden home"><span className="brand-mark">LG</span><span>LIQUOR <i>GARDEN</i><small>URBANDALE · IOWA</small></span></a>
+        <nav><a href="#collection">OUR SELECTION</a><a href="#story">OUR STORY</a><a href="#visit">VISIT US</a></nav>
+        <a className="nav-cta" href="#visit">FIND THE STORE <b>↗</b></a>
+      </header>
+
+      <section className="hero">
+        <div className="hero-photo" />
+        <div className="hero-shade" />
+        <div className="hero-content wrap">
+          <p className="eyebrow"><span /> A LOCAL FAVORITE IN URBANDALE</p>
+          <h1>Good taste.<br/><em>Great finds.</em></h1>
+          <p className="hero-copy">Discover something worth sharing at Liquor Garden. Your neighborhood stop for spirits, wine, beer and friendly service.</p>
+          <div className="hero-actions"><a className="button button-gold" href="#collection">EXPLORE OUR SELECTION <span>↗</span></a><a className="text-link" href="#visit">PLAN YOUR VISIT <span>→</span></a></div>
+        </div>
+        <div className="hero-note"><span>01 / 04</span><span>THE ART OF THE POUR</span></div>
+      </section>
+
+      <section className="intro wrap" id="story">
+        <div className="intro-label"><span className="line" /> THE LIQUOR GARDEN EXPERIENCE</div>
+        <div><h2>A little something<br/><em>for every occasion.</em></h2><p>Whether you’re picking up a familiar favorite or looking for something new, we’re here to make the search easy. Stop in, explore the shelves and let our team help you find just the right bottle.</p><a className="under-link" href="#visit">COME SAY HELLO <span>↗</span></a></div>
+      </section>
+
+      <section className="collection" id="collection">
+        <div className="wrap">
+          <div className="section-head"><div><p className="eyebrow dark"><span /> A WORLD OF CHOICE</p><h2>Explore the <em>selection.</em></h2></div><p>From timeless staples to new discoveries, there’s always something to explore at Liquor Garden.</p></div>
+          <div className="cards">{categories.map((item) => <article className="category-card" key={item.number}><div className="card-image" style={{backgroundImage: `url("${item.image}")`}}><span>{item.number}</span><b>↗</b></div><div className="card-copy"><h3>{item.title}</h3><p>{item.copy}</p></div></article>)}</div>
+          <p className="selection-note">Selection and availability may vary by location. Visit the store for current offerings.</p>
+        </div>
+      </section>
+
+      <section className="statement">
+        <div className="statement-image" />
+        <div className="statement-content"><p className="eyebrow"><span /> GOOD PEOPLE. GOOD FINDS.</p><h2>Your next<br/><em>favorite is here.</em></h2><p>We believe a great neighborhood store is about more than what’s on the shelf. It’s about friendly faces, helpful recommendations and making every visit a good one.</p><a className="button button-outline" href="#visit">GET DIRECTIONS <span>↗</span></a></div>
+      </section>
+
+      <section className="visit wrap" id="visit">
+        <div className="visit-heading"><p className="eyebrow dark"><span /> COME ON IN</p><h2>Make us your<br/><em>next stop.</em></h2><p>We look forward to seeing you.</p></div>
+        <div className="visit-details">
+          <div><small>FIND US</small><p>Liquor Garden<br/>3838 100th St<br/>Urbandale, IA 50322</p><a className="under-link" href="https://www.google.com/maps/search/?api=1&query=Liquor+Garden+3838+100th+St+Urbandale+IA+50322" target="_blank" rel="noreferrer">GET DIRECTIONS ↗</a></div>
+          <div><small>GIVE US A CALL</small><p><a href="tel:+15154164253">(515) 416-4253</a></p><a className="under-link" href="tel:+15154164253">CALL THE STORE ↗</a></div>
+          <div><small>STORE HOURS</small><p>Hours may vary.<br/>Please call to confirm<br/>today’s hours.</p><a className="under-link" href="tel:+15154164253">CONFIRM HOURS ↗</a></div>
+        </div>
+      </section>
+
+      <footer><div className="footer-main wrap"><a className="brand footer-brand" href="#"><span className="brand-mark">LG</span><span>LIQUOR <i>GARDEN</i><small>URBANDALE · IOWA</small></span></a><p>Good taste. Great finds.<br/>Right here in your neighborhood.</p><a href="tel:+15154164253">(515) 416-4253 ↗</a></div><div className="footer-bottom wrap"><span>© {new Date().getFullYear()} LIQUOR GARDEN</span><span>PLEASE ENJOY RESPONSIBLY · 21+ ONLY</span><span>MADE FOR URBANDALE, IOWA</span></div></footer>
+    </main>
+  );
+}
