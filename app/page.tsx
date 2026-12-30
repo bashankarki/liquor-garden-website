@@ -1,3 +1,43 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+const clock = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Chicago", weekday: "short", hour: "2-digit", hourCycle: "h23"
+});
+
+function storeStatus(now: Date) {
+  const parts = clock.formatToParts(now);
+  const day = parts.find(p => p.type === "weekday")?.value;
+  const hour = Number(parts.find(p => p.type === "hour")?.value);
+  const late = day === "Fri" || day === "Sat";
+  const open = hour >= 10 && (late || hour < 22);
+  if (open) return late ? "Open now · Until midnight" : "Open now · Until 10 PM";
+  return hour < 10 ? "Closed · Opens at 10 AM" : "Closed · Opens tomorrow at 10 AM";
+}
+
+function StoreStatus() {
+  const [status, setStatus] = useState("");
+  useEffect(() => {
+    const refresh = () => setStatus(storeStatus(new Date()));
+    refresh();
+    const timer = window.setInterval(refresh, 10000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+  return (
+    <a href="#visit" style={{ display: "inline-block", marginTop: 18, fontSize: 15, color: "#fff" }}>
+      <span role="status">
+        <span aria-hidden="true" style={{ color: status.startsWith("Open") ? "#95e6aa" : "#ffab99" }}>{status && "● "}</span>
+        {status || "View store hours"}
+      </span>
+    </a>
+  );
+}
+
 const categories = [
   { number: "01", title: "Whiskey & Bourbon", copy: "From approachable favorites to bottles worth discovering.", image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=85" },
   { number: "02", title: "Vodka & Gin", copy: "Versatile classics for a well-stocked home bar.", image: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=1000&q=85" },
@@ -23,6 +63,7 @@ export default function Home() {
           <h1>Good taste.<br/><em>Great finds.</em></h1>
           <p className="hero-copy">Discover something worth sharing at Liquor Garden. Your neighborhood stop for spirits, wine, beer and friendly service.</p>
           <div className="hero-actions"><a className="button button-gold" href="#collection">EXPLORE OUR SELECTION <span>↗</span></a><a className="text-link" href="#visit">PLAN YOUR VISIT <span>→</span></a></div>
+          <StoreStatus />
         </div>
         <div className="hero-note"><span>01 / 04</span><span>THE ART OF THE POUR</span></div>
       </section>
@@ -50,7 +91,10 @@ export default function Home() {
         <div className="visit-details">
           <div><small>FIND US</small><p>Liquor Garden<br/>3838 100th St<br/>Urbandale, IA 50322</p><a className="under-link" href="https://www.google.com/maps/search/?api=1&query=Liquor+Garden+3838+100th+St+Urbandale+IA+50322" target="_blank" rel="noreferrer">GET DIRECTIONS ↗</a></div>
           <div><small>GIVE US A CALL</small><p><a href="tel:+15154164253">(515) 416-4253</a></p><a className="under-link" href="tel:+15154164253">CALL THE STORE ↗</a></div>
-          <div><small>STORE HOURS</small><p>Hours may vary.<br/>Please call to confirm<br/>today’s hours.</p><a className="under-link" href="tel:+15154164253">CONFIRM HOURS ↗</a></div>
+          <div style={{ gridColumn: "1 / -1" }}>
+            <small>STORE HOURS · CENTRAL TIME</small>
+            <p>Monday–Thursday · 10 AM – 10 PM<br/>Friday–Saturday · 10 AM – Midnight<br/>Sunday · 10 AM – 10 PM</p>
+          </div>
         </div>
       </section>
 
