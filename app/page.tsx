@@ -93,6 +93,21 @@ export default function Home() {
         <div><h2>A little something<br/><em>for every occasion.</em></h2><p>Whether you’re picking up a familiar favorite or looking for something new, we’re here to make the search easy. Stop in, explore the shelves and let our team help you find just the right bottle.</p><a className="under-link" href="#visit">COME SAY HELLO <span>↗</span></a></div>
       </section>
 
+      <section className="wrap" aria-labelledby="gallery-title" style={{ paddingBottom: 70 }}>
+        <h2 id="gallery-title" style={{ font: "500 clamp(32px,4vw,52px)/1.14 'Playfair Display', serif", margin: "0 0 24px" }}>Inside Liquor Garden</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12 }}>
+          {[
+            "Whiskeys lined up on the glass counter at Liquor Garden in Urbandale",
+            "Boxed bourbons and bottles in front of the store’s whiskey shelves",
+            "Spirits on the counter with stocked shelves behind them"
+          ].map((alt, i) => (
+            <img key={alt} src={`/store/display-${i}.jpg`} alt={alt} loading="lazy"
+              style={{ width: "100%", gridColumn: i === 0 ? "1 / -1" : "auto", aspectRatio: i === 0 ? "2 / 1" : "1 / 1", objectFit: "cover", objectPosition: "center 60%" }} />
+          ))}
+        </div>
+        <p style={{ fontSize: 14, color: "#625d54" }}>Photos by Bashan Karki · Selection changes. <a href="tel:+15154164253" style={{ textDecoration: "underline" }}>Call to check availability</a>.</p>
+      </section>
+
       <section className="collection" id="collection">
         <div className="wrap">
           <div className="section-head"><div><p className="eyebrow dark"><span /> A WORLD OF CHOICE</p><h2>Explore the <em>selection.</em></h2></div><p>From timeless staples to new discoveries, there’s always something to explore at Liquor Garden.</p></div>
