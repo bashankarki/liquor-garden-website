@@ -45,6 +45,21 @@ const categories = [
   { number: "04", title: "Wine & Beer", copy: "Everyday picks, special-occasion bottles and more.", image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=85" }
 ];
 
+function OrderButton() {
+  return (
+    <a
+      href="https://www.doordash.com/store/liquor-garden-urbandale-34155165/"
+      style={{
+        display: "inline-flex", alignItems: "center", justifyContent: "center",
+        minHeight: 52, padding: "14px 22px", gap: 18, borderRadius: 6,
+        background: "#c72b12", color: "#fff", fontSize: 16, fontWeight: 700
+      }}
+    >
+      Order on DoorDash <span aria-hidden="true">↗</span>
+    </a>
+  );
+}
+
 export default function Home() {
   return (
     <main>
@@ -62,10 +77,15 @@ export default function Home() {
           <p className="eyebrow"><span /> A LOCAL FAVORITE IN URBANDALE</p>
           <h1>Good taste.<br/><em>Great finds.</em></h1>
           <p className="hero-copy">Discover something worth sharing at Liquor Garden. Your neighborhood stop for spirits, wine, beer and friendly service.</p>
-          <div className="hero-actions"><a className="button button-gold" href="#collection">EXPLORE OUR SELECTION <span>↗</span></a><a className="text-link" href="#visit">PLAN YOUR VISIT <span>→</span></a></div>
+          <div className="hero-actions" style={{ flexWrap: "wrap" }}>
+            <OrderButton />
+            <a className="text-link" href="#collection">OUR SELECTION <span>↓</span></a>
+          </div>
           <StoreStatus />
         </div>
-        <div className="hero-note"><span>01 / 04</span><span>THE ART OF THE POUR</span></div>
+        <div className="hero-note" style={{ letterSpacing: 1, fontSize: 11 }}>
+          <a href="#visit">PLAN YOUR VISIT ↓</a><a href="#delivery">21+ · ID REQUIRED</a>
+        </div>
       </section>
 
       <section className="intro wrap" id="story">
@@ -84,6 +104,18 @@ export default function Home() {
       <section className="statement">
         <div className="statement-image" />
         <div className="statement-content"><p className="eyebrow"><span /> GOOD PEOPLE. GOOD FINDS.</p><h2>Your next<br/><em>favorite is here.</em></h2><p>We believe a great neighborhood store is about more than what’s on the shelf. It’s about friendly faces, helpful recommendations and making every visit a good one.</p><a className="button button-outline" href="#visit">GET DIRECTIONS <span>↗</span></a></div>
+      </section>
+
+      <section id="delivery" aria-labelledby="delivery-title" style={{ borderBottom: "1px solid #d6cdbd" }}>
+        <div className="wrap" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 26, padding: "60px 0" }}>
+          <div style={{ flex: "1 1 460px", maxWidth: 640 }}>
+            <p className="eyebrow dark"><span /> URBANDALE DELIVERY</p>
+            <h2 id="delivery-title" style={{ font: "500 clamp(32px, 4vw, 50px)/1.15 'Playfair Display', serif", margin: "16px 0" }}>Liquor Garden on DoorDash</h2>
+            <p style={{ lineHeight: 1.6 }}>Enter your address on DoorDash to check delivery availability, see current prices and place your order.</p>
+            <p style={{ fontSize: 15, lineHeight: 1.55, marginBottom: 0 }}><strong>Alcohol delivery is for adults 21+.</strong> Have a valid government-issued photo ID ready to show at delivery.</p>
+          </div>
+          <OrderButton />
+        </div>
       </section>
 
       <section className="visit wrap" id="visit">
