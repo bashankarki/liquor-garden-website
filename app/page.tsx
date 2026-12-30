@@ -39,10 +39,10 @@ function StoreStatus() {
 }
 
 const categories = [
-  { number: "01", title: "Whiskey & Bourbon", copy: "From approachable favorites to bottles worth discovering.", image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=85" },
-  { number: "02", title: "Vodka & Gin", copy: "Versatile classics for a well-stocked home bar.", image: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=1000&q=85" },
-  { number: "03", title: "Tequila & Rum", copy: "Bright, expressive spirits for every occasion.", image: "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=1000&q=85" },
-  { number: "04", title: "Wine & Beer", copy: "Everyday picks, special-occasion bottles and more.", image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=85" }
+  { number: "01", title: "Whiskey & Bourbon", copy: "From approachable favorites to bottles worth discovering." },
+  { number: "02", title: "Vodka & Gin", copy: "Versatile classics for a well-stocked home bar." },
+  { number: "03", title: "Tequila & Rum", copy: "Bright, expressive spirits for every occasion." },
+  { number: "04", title: "Wine & Beer", copy: "Everyday picks, special-occasion bottles and more." }
 ];
 
 function OrderButton() {
@@ -111,7 +111,7 @@ export default function Home() {
       <section className="collection" id="collection">
         <div className="wrap">
           <div className="section-head"><div><p className="eyebrow dark"><span /> A WORLD OF CHOICE</p><h2>Explore the <em>selection.</em></h2></div><p>From timeless staples to new discoveries, there’s always something to explore at Liquor Garden.</p></div>
-          <div className="cards">{categories.map((item) => <article className="category-card" key={item.number}><div className="card-image" style={{backgroundImage: `url("${item.image}")`}}><span>{item.number}</span><b>↗</b></div><div className="card-copy"><h3>{item.title}</h3><p>{item.copy}</p></div></article>)}</div>
+          <div className="cards">{categories.map((item) => <article className="category-card" key={item.number}><div className="card-copy"><span style={{display:"block",color:"#86602d",fontSize:13,marginBottom:18}}>{item.number}</span><h3>{item.title}</h3><p>{item.copy}</p></div></article>)}</div>
           <p className="selection-note">Selection and availability may vary by location. Visit the store for current offerings.</p>
         </div>
       </section>
