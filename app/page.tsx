@@ -134,7 +134,21 @@ export default function Home() {
       </section>
 
       <section className="visit wrap" id="visit">
-        <div className="visit-heading"><p className="eyebrow dark"><span /> COME ON IN</p><h2>Make us your<br/><em>next stop.</em></h2><p>We look forward to seeing you.</p></div>
+        <div className="visit-heading"><p className="eyebrow dark"><span /> COME ON IN</p><h2>Make us your<br/><em>next stop.</em></h2>
+          <nav aria-label="Liquor Garden on Facebook" style={{display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6, marginTop: 28}}>
+            <a href="https://www.facebook.com/LiquorGardenUrbandale/" target="_blank" rel="noopener noreferrer"
+              style={{display: "inline-flex", alignItems: "center", gap: 12, minHeight: 52, padding: "12px 18px", background: "#174da8", color: "white", borderRadius: 6, fontSize: 15, fontWeight: 700}}>
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.972h-1.513c-1.49 0-1.956.93-1.956 1.885v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z" />
+              </svg>
+              Follow Us on Facebook
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61584866699648&amp;sk=reviews" target="_blank" rel="noopener noreferrer"
+              style={{display: "inline-flex", alignItems: "center", gap: 8, minHeight: 46, fontSize: 15, textDecoration: "underline", textUnderlineOffset: 4}}>
+              Read our Facebook reviews <span aria-hidden="true">↗</span>
+            </a>
+          </nav>
+        </div>
         <div className="visit-details">
           <div><small>FIND US</small><p>Liquor Garden<br/>3838 100th St<br/>Urbandale, IA 50322</p><a className="under-link" href="https://www.google.com/maps/search/?api=1&query=Liquor+Garden+3838+100th+St+Urbandale+IA+50322" target="_blank" rel="noreferrer">GET DIRECTIONS ↗</a></div>
           <div><small>GIVE US A CALL</small><p><a href="tel:+15154164253">(515) 416-4253</a></p><a className="under-link" href="tel:+15154164253">CALL THE STORE ↗</a></div>
